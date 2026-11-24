@@ -12,7 +12,7 @@ export const EVENT_PLACE = 'UFSC Joinville';
 // Endereço oficial da página (domínio próprio no Cloudflare Pages). Quando
 // preenchido, quem abrir site-pcg-cientec.pages.dev é levado para cá. Deixe
 // vazio até o domínio aparecer como "Active" no painel do Pages.
-export const CANONICAL_URL = '';
+export const CANONICAL_URL = 'https://mostracientec.com.br/';
 
 export const navItems = [
   ['sobre', 'A mostra'],
