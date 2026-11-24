@@ -90,13 +90,18 @@ O arquivo `public/_headers` é copiado para `dist/` e aplicado pelo Cloudflare.
 
 ## Domínio oficial
 
-O endereço oficial é `https://mostra.cientec.joinville.ufsc.br/`, um CNAME no
-DNS da UFSC (SeTIC) apontando para `site-pcg-cientec.pages.dev`.
+O endereço oficial é `https://mostracientec.com.br/`, registrado no
+Registro.br com DNS no Cloudflare (nameservers `eugene.ns.cloudflare.com` e
+`paloma.ns.cloudflare.com`). O apex e o `www` são CNAMEs para
+`site-pcg-cientec.pages.dev`, anexados como domínios personalizados do Pages.
+O domínio não recebe e-mail (MX nulo, SPF `-all` e DMARC `reject`).
 
 - Com `CANONICAL_URL` preenchido em `src/content.js`, quem abrir
   `site-pcg-cientec.pages.dev` é redirecionado para o domínio oficial. As
   prévias de branch (`<id>.site-pcg-cientec.pages.dev`) não são redirecionadas.
   Só preencha depois que o domínio aparecer como "Active" no painel do Pages.
+- `www.mostracientec.com.br` → `mostracientec.com.br` é um redirecionamento
+  301 configurado no Cloudflare (Redirect Rules), fora deste repositório.
 - Os links internos não gravam `#seção` na barra de endereço.
 - `frame-ancestors`, em `public/_headers`, ainda permite exibir o site num
   iframe do WordPress da CIENTEC (`cientec.joinville.ufsc.br` e
