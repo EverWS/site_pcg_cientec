@@ -45,12 +45,17 @@ src/
   components/FeedbackForm.jsx     # Caixa de mensagem (envio pelo Apps Script)
   components/PrivacyModal.jsx     # Aviso de privacidade (LGPD)
   hooks/useDialog.js              # Foco, Esc e rolagem dos modais
-  main.jsx                        # Ponto de entrada React
+  presence/CheckInPage.jsx        # /presenca?a=<id>: confirmação por QR Code
+  presence/ProjectorPage.jsx      # /projetor: QR Code que muda a cada 30 s
+  presence/OrganizerPage.jsx      # /organizacao: presentes e planilha .xlsx
+  presence/spreadsheet.js         # Monta a planilha de presenças
+  main.jsx                        # Ponto de entrada React e rotas
   styles.css                      # Identidade visual e responsividade
 public/
   _headers                        # Cabeçalhos HTTP (CSP etc.) do Cloudflare Pages
   assets/                         # Logo e favicon do CIENTEC
 integracoes/google-apps-script/   # Script que envia as mensagens por e-mail
+integracoes/presenca-apps-script/ # Script que grava as presenças numa planilha
 vite.config.js                    # Plugin React e cabeçalhos do preview
 ```
 
@@ -64,6 +69,8 @@ vite.config.js                    # Plugin React e cabeçalhos do preview
 - Botão "Deixar feedback" que abre o questionário no Google Forms.
 - Caixa de mensagem (nome, e-mail e mensagem) enviada direto do site para
   `ufsc.cientec@gmail.com`, com aviso de privacidade (LGPD).
+- Confirmação de presença por QR Code em cada apresentação com inscrição
+  (veja abaixo).
 - Favicon e identidade visual baseados no logotipo fornecido.
 
 ## Observação
@@ -76,6 +83,30 @@ cole a URL do script em `CONTACT_ENDPOINT` (`src/content.js`). Com a constante
 vazia, o envio cai no plano B e abre o aplicativo de e-mail do visitante.
 A CSP em `public/_headers` libera `script.google.com` e
 `script.googleusercontent.com` em `connect-src`.
+
+## Confirmação de presença por QR Code
+
+- O QR Code de cada apresentação com inscrição (campo `checkin` em
+  `src/content.js`) aparece só em `/projetor`, protegido pela senha da
+  organização. Ele muda a cada 30 segundos e pode ficar numa janela flutuante
+  por cima dos slides ou em tela cheia.
+- O participante lê o código e abre `/presenca?a=<id>&t=<código>`. O celular
+  troca o código por um passe de 15 minutos e envia matrícula (opcional), nome
+  completo e e-mail. Cada celular confirma uma pessoa por apresentação, e o
+  navegador pode lembrar os dados para as próximas.
+- O envio vai a um segundo Apps Script, vinculado a uma planilha do Google da
+  organização. Configuração e regras de segurança em
+  [`integracoes/presenca-apps-script/README.md`](integracoes/presenca-apps-script/README.md):
+  cole a URL do script em `PRESENCE_ENDPOINT` (`src/content.js`).
+- Em `/organizacao`, com a mesma senha: presentes por apresentação e download
+  da planilha `.xlsx`:
+  - **Presença**: uma linha por participante, uma coluna por apresentação
+    ("Presente") e a coluna **Todas as apresentações**, marcada para quem
+    confirmou presença em todas;
+  - **Resumo**: presentes por apresentação;
+  - **Registros**: cada confirmação, com data e hora.
+- `/presenca`, `/projetor` e `/organizacao` não aparecem nos buscadores
+  (`X-Robots-Tag` em `public/_headers`).
 
 ## Implantação
 

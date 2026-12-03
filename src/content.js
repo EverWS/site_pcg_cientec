@@ -89,6 +89,8 @@ export const journey = [
 // Cada atividade termina quando a próxima começa. `url` é o link de
 // inscrição na plataforma da UFSC; a presença registrada gera certificado de
 // horas para Atividades Complementares. Sem `url` = aberta, sem inscrição.
+// `checkin` é o id do QR Code de presença (/presenca?a=<id>) e precisa ser
+// igual ao de SESSOES em integracoes/presenca-apps-script/Code.gs.
 export const CERTIFICATE_NOTE =
   'A presença registrada gera certificado de horas para Atividades Complementares.';
 
@@ -129,6 +131,7 @@ export const program = [
     title: 'Apresentação de TCC',
     detail: 'Hideki Nishijima',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-tcc-hideki',
+    checkin: 'tcc-hideki',
   },
   {
     start: '10:00',
@@ -136,6 +139,7 @@ export const program = [
     title: 'Apresentação de TCC',
     detail: 'Felipe Schneider Herrmann',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-tcc-felipe',
+    checkin: 'tcc-felipe',
   },
   {
     start: '11:00',
@@ -143,6 +147,7 @@ export const program = [
     title: 'Apresentação de TCC',
     detail: 'Victor Medeiros Bitencourt',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-tcc-victor',
+    checkin: 'tcc-victor',
   },
   {
     start: '12:00',
@@ -163,6 +168,7 @@ export const program = [
     title: 'Apresentação do GAPE',
     detail: 'Julia Nascimento dos Santos',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-gape',
+    checkin: 'gape',
   },
   {
     start: '13:45',
@@ -170,6 +176,7 @@ export const program = [
     title: 'Apresentação da ETECH',
     detail: 'Priscila de Matos Barros',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-etech',
+    checkin: 'etech',
   },
   {
     start: '14:00',
@@ -177,6 +184,7 @@ export const program = [
     title: 'Apresentação do Projeto SECARTE',
     detail: 'Bruna Carolyne Manfron Martins',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-secarte',
+    checkin: 'secarte',
   },
   {
     start: '14:15',
@@ -184,6 +192,7 @@ export const program = [
     title: 'Projeto Conhecer e Integrar',
     detail: 'Edições 2025/2026',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-cointegrar',
+    checkin: 'conhecer-integrar',
   },
   // As três apresentações das 15h compartilham o mesmo link de inscrição.
   {
@@ -192,6 +201,7 @@ export const program = [
     title: 'Apresentação de Extensão do TCC',
     detail: 'Everton Wesley da Silva',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-extensao',
+    checkin: 'extensao-everton',
   },
   {
     start: '15:35',
@@ -199,6 +209,7 @@ export const program = [
     title: 'Projeto Agentes para Escrita de Artigos',
     detail: 'Maria Clara Seixa Scheffel',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-extensao',
+    checkin: 'agentes-artigos',
   },
   {
     start: '15:55',
@@ -206,6 +217,7 @@ export const program = [
     title: 'Apresentação de Extensão do TCC',
     detail: 'Henrique Gomes Inácio',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-extensao',
+    checkin: 'extensao-henrique',
   },
   {
     start: '16:15',
@@ -213,12 +225,14 @@ export const program = [
     title: 'Projeto Relacionar e Promover',
     detail: 'Edições 2025/2026',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-repromove',
+    checkin: 'relacionar-promover',
   },
   {
     start: '17:30',
     type: 'conversa',
     title: 'Roda de conversa com egressos',
     url: 'https://inscricoes.ufsc.br/mostra-cientec-egressos',
+    checkin: 'egressos',
   },
   {
     start: '18:30',
@@ -262,8 +276,14 @@ export const CONTACT_EMAIL = 'ufsc.cientec@gmail.com';
 export const CONTACT_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbxgEkp1WC7FpogQXSdl0uXJvRV-kShFFK8ikWWUjFWCicjyo6Bh8eKxzPiFKSsZBEWW/exec';
 
-// Aviso de privacidade (LGPD) do formulário de contato.
-export const PRIVACY_UPDATED = '17/11/2026';
+// URL do App da Web do Apps Script de presença (vinculado à planilha de
+// presenças; veja integracoes/presenca-apps-script/README.md). Termina em /exec.
+// Vazio = a página de presença avisa que o registro ainda não está disponível.
+export const PRESENCE_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbz29JKpATRf_KRwPy6OFHw4BxP9zZDlZSF9AlY-oY7vOrNvGCYzxkFVB9B4_6cba8in/exec';
+
+// Aviso de privacidade (LGPD) dos formulários de contato e de presença.
+export const PRIVACY_UPDATED = '02/12/2026';
 export const privacySections = [
   {
     title: 'Quem trata os dados',
@@ -271,19 +291,23 @@ export const privacySections = [
   },
   {
     title: 'Quais dados coletamos',
-    text: 'Somente o que você digita no formulário de contato: nome, e-mail e mensagem. O site não usa cookies, não cria contas e não faz rastreamento.',
+    text: 'No formulário de contato: nome, e-mail e mensagem. Na confirmação de presença: nome completo, e-mail, matrícula (opcional), a apresentação em que você está, com data e hora, e um código aleatório do aparelho. O site não usa cookies, não cria contas e não faz rastreamento.',
   },
   {
     title: 'Para que usamos',
-    text: 'Para ler e responder a sua mensagem e melhorar as próximas edições da mostra. A base legal é o seu consentimento, dado ao enviar o formulário (art. 7º, I, da LGPD).',
+    text: 'Para ler e responder a sua mensagem, registrar a sua presença nas apresentações, emitir os certificados de horas para Atividades Complementares e melhorar as próximas edições da mostra. A base legal é o seu consentimento, dado ao enviar o formulário (art. 7º, I, da LGPD).',
   },
   {
     title: 'Como os dados são enviados',
-    text: `A mensagem é transmitida por conexão segura a um script do Google Apps Script da conta ${CONTACT_EMAIL}, que a entrega por e-mail nessa caixa. O site não grava os dados. O Google atua como operador, conforme a política de privacidade dele.`,
+    text: `Os dados são transmitidos por conexão segura a scripts do Google Apps Script da conta ${CONTACT_EMAIL}. As mensagens são entregues por e-mail nessa caixa; as presenças são gravadas numa planilha do Google da mesma conta, acessível só à organização. O Google atua como operador, conforme a política de privacidade dele.`,
+  },
+  {
+    title: 'No seu aparelho',
+    text: 'Se você marcar "Lembrar meus dados neste aparelho" na confirmação de presença, nome, e-mail e matrícula ficam guardados só no navegador do seu celular, para preencher o próximo QR Code. Desmarque a opção para apagá-los. O navegador também guarda um código aleatório do aparelho, que não identifica você: ele é enviado com a presença para que cada celular confirme uma só pessoa por apresentação.',
   },
   {
     title: 'Por quanto tempo guardamos',
-    text: 'As mensagens ficam na caixa de e-mail da organização pelo tempo necessário para responder e organizar o evento, e depois são excluídas. Não são vendidas nem compartilhadas com terceiros.',
+    text: 'As mensagens ficam na caixa de e-mail da organização pelo tempo necessário para responder. Os registros de presença ficam guardados até a emissão dos certificados e pelo prazo necessário para comprovar a participação. Os dados não são vendidos nem compartilhados com terceiros.',
   },
   {
     title: 'Seus direitos',

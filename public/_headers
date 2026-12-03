@@ -13,3 +13,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
+
+# Páginas de presença e da organização: fora dos buscadores.
+/presenca*
+  X-Robots-Tag: noindex
+/organizacao*
+  X-Robots-Tag: noindex, nofollow
+/projetor*
+  X-Robots-Tag: noindex, nofollow

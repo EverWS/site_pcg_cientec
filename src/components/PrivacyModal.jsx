@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { PRIVACY_UPDATED, privacySections } from '../content.js';
 import useDialog from '../hooks/useDialog.js';
 
-// Aviso de privacidade (LGPD) do formulário de contato.
+// Aviso de privacidade (LGPD) dos formulários de contato e de presença.
 export default function PrivacyModal({ onClose }) {
   const dialogRef = useRef(null);
   useDialog(dialogRef, onClose, '.modal-close');
@@ -30,8 +30,9 @@ export default function PrivacyModal({ onClose }) {
           <em>privacidade.</em>
         </h2>
         <p className="modal-lead">
-          Como tratamos os dados enviados pelo formulário de contato deste site,
-          conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+          Como tratamos os dados enviados pelos formulários de contato e de
+          presença deste site, conforme a Lei Geral de Proteção de Dados (Lei nº
+          13.709/2018).
         </p>
         <dl className="privacy-list">
           {privacySections.map((section) => (
